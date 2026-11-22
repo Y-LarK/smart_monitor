@@ -1,0 +1,18 @@
+{
+    // 项目统一使用 CMakePresets.json 里的 windows-release / windows-debug，
+    // 避免 CMake Tools 自行在 build/ 下建一套编译器不同的缓存
+    "cmake.useCMakePresets": "always",
+    "cmake.configureOnOpen": true,
+    "cmake.preferredGenerators": [
+        "Ninja"
+    ],
+    // C++ 索引由 clangd 负责，compile_commands.json 的位置见项目根目录的 .clangd
+    // （build/windows-release）；Qt 与 OpenCV 的 include 路径由 CMake 写进该文件，
+    // 不需要在 c_cpp_properties.json 里重复维护
+    "files.encoding": "utf8",
+    "files.associations": {
+        "*.h": "cpp",
+        "*.qrc": "xml",
+        "*.ui": "xml"
+    }
+}

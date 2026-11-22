@@ -1,0 +1,58 @@
+QWidget{
+    background-color: #3B3F48;
+    /* 全文默认白字；子页面 qss 里的显式颜色会覆盖这条 */
+    color: white;
+}
+
+#title,#ctime,#login_lab{
+    color: white;
+    font-size: 20pt;
+    font-weight: bold;
+    margin: 10px;
+}
+
+#title{
+    font-size: 36pt;
+}
+
+#login_lab{
+    font-size: 14pt;
+}
+
+QPushButton{
+    color: white;
+    background-color: black;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 16pt;
+}
+
+QPushButton:hover{
+    background-color: #222222;
+}
+
+QPushButton:pressed{
+    background-color: #444444;
+}
+
+/* 导航栏当前页面高亮（按钮已 setCheckable，由 QButtonGroup 保证互斥） */
+QPushButton:checked{
+    color: #FFFFFF;
+    background-color: #1890FF;
+    border: 1px solid #62C5F4;
+}
+
+QPushButton:checked:hover{
+    background-color: #39a9ff;
+}
+
+/* 底部磁盘告警条：仅告警时显示 */
+QLabel#diskWarning{
+    background-color: #FF4D4F;
+    color: #FFFFFF;
+    font-size: 14pt;
+    font-weight: bold;
+    padding: 6px 12px;
+    border-radius: 4px;
+}
+

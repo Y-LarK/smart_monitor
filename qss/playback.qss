@@ -1,0 +1,303 @@
+/* 视频回看页（普通回看 / 移动侦测回看共用）
+   配色与 settings.qss 保持一致：
+   页面底 #3B3F48 / 输入框 #3A3E47 / 边框 #5A5F69 / 高亮 #1890FF / 悬停 #62C5F4 */
+
+QWidget{
+    background-color: #3B3F48;
+}
+
+QLabel{
+    color: #DADCE0;
+    font-size: 14pt;
+}
+
+/* 筛选面板里的「日期:」「时间:」「至」「通道:」标签，与控件文字保持同号 */
+FilterPanel QLabel{
+    font-size: 12pt;
+}
+
+/* 左侧：筛选面板 + 录像文件列表
+   play_left_box 属于普通回看页，motion_left_box 属于移动侦测回看页 */
+#play_left_box, #motion_left_box{
+    border-right: 2px solid #5A5F69;
+    min-width: 240px;
+}
+
+/* 筛选面板的输入控件统一规格：字号 12pt、上下内边距 4px、最小高度一致，
+   保证日期 / 时间 / 通道三行高度完全对齐。
+   左侧栏固定 240px，两个时间框要并排放下，字号不能再放大。 */
+
+/* 日期输入框（datePicker 内部） */
+QLineEdit{
+    color: #E8EAED;
+    background-color: #3A3E47;
+    border: 1px solid #5A5F69;
+    border-radius: 5px;
+    padding: 4px 8px;
+    font-size: 12pt;
+    min-height: 24px;
+    selection-background-color: #1890FF;
+    selection-color: #FFFFFF;
+}
+
+/* datePicker 右侧「...」按钮：默认 QPushButton 规则太大，会把日期行撑高 */
+datePicker QPushButton{
+    color: #FFFFFF;
+    background-color: #4A4F5A;
+    border: 1px solid #5A5F69;
+    border-radius: 5px;
+    padding: 4px 10px;
+    font-size: 12pt;
+    min-height: 24px;
+    min-width: 32px;
+}
+
+datePicker QPushButton:hover{
+    background-color: #5A6070;
+    border-color: #62C5F4;
+}
+
+QLineEdit:hover{
+    border-color: #62C5F4;
+}
+
+QLineEdit:focus{
+    border-color: #1890FF;
+}
+
+/* 时间段编辑器（QTimeEdit）
+   左侧栏只有 240px，两个时间框 + 「至」标签要挤在一行，
+   因此这里的内边距、字号都比普通输入框更紧凑，并给出最小宽度保证 HH:mm 完整可见。
+   注意：不要给 ::up-button / ::down-button 写样式 —— 一旦命中规则但绘制内容为空，
+   样式引擎会退回 Windows 风格绘制，原生上下箭头会消失。 */
+QAbstractSpinBox{
+    color: #E8EAED;
+    background-color: #3A3E47;
+    border: 1px solid #5A5F69;
+    border-radius: 5px;
+    padding: 4px 0 4px 6px;
+    font-size: 12pt;
+    min-width: 54px;
+    min-height: 24px;
+    selection-background-color: #1890FF;
+    selection-color: #FFFFFF;
+}
+
+QAbstractSpinBox:hover{
+    border-color: #62C5F4;
+}
+
+QAbstractSpinBox:focus{
+    border-color: #1890FF;
+}
+
+/* 时间框右侧的上下微调按钮：必须显式指定箭头图标。
+   只写 background/border 会导致规则命中但绘制内容为空，样式引擎退回
+   Windows 风格绘制，而深色箭头在深色底上看不见 —— 等于箭头消失。 */
+QAbstractSpinBox::up-button{
+    subcontrol-origin: border;
+    subcontrol-position: top right;
+    width: 14px;
+    border: none;
+    border-left: 1px solid #5A5F69;
+    background-color: #43474F;
+    border-top-right-radius: 4px;
+}
+
+QAbstractSpinBox::down-button{
+    subcontrol-origin: border;
+    subcontrol-position: bottom right;
+    width: 14px;
+    border: none;
+    border-left: 1px solid #5A5F69;
+    background-color: #43474F;
+    border-bottom-right-radius: 4px;
+}
+
+QAbstractSpinBox::up-button:hover, QAbstractSpinBox::down-button:hover{
+    background-color: #5A6070;
+}
+
+QAbstractSpinBox::up-arrow{
+    image: url(:/image/upRow.png);
+    width: 10px;
+    height: 10px;
+}
+
+QAbstractSpinBox::down-arrow{
+    image: url(:/image/downRow.png);
+    width: 10px;
+    height: 10px;
+}
+
+
+/* 下拉框：通道筛选、倍速选择 */
+QComboBox{
+    color: #E8EAED;
+    background-color: #3A3E47;
+    border: 1px solid #5A5F69;
+    border-radius: 5px;
+    padding: 4px 8px;
+    font-size: 12pt;
+    min-width: 80px;
+    min-height: 24px;
+}
+
+QComboBox:hover{
+    border-color: #62C5F4;
+}
+
+QComboBox:focus{
+    border-color: #1890FF;
+}
+
+QComboBox::drop-down{
+    border: none;
+    width: 24px;
+}
+
+/* 固定向下箭头。素材 downRow.png 为 200x200 方形，箭头图形只占中间一小块
+   （bbox 86x176），故宽高必须等比例设置，否则会被拉伸变扁 */
+QComboBox::down-arrow{
+    image: url(:/image/downRow.png);
+    width: 18px;
+    height: 18px;
+}
+
+QComboBox QAbstractItemView{
+    color: #E8EAED;
+    background-color: #3A3E47;
+    border: 1px solid #5A5F69;
+    selection-background-color: #1890FF;
+    selection-color: #FFFFFF;
+    outline: none;
+}
+
+/* 录像文件列表 */
+QListWidget{
+    background-color: #3B3F48;
+    border: 1px solid #5A5F69;
+    border-radius: 5px;
+    padding: 4px;
+    outline: none;
+    font-size: 14pt;
+}
+
+QListWidget::item{
+    height: 52px;
+    padding: 0 10px;
+    color: #DADCE0;
+    border-radius: 4px;
+}
+
+QListWidget::item:hover{
+    background-color: #4A4F5A;
+    color: #FFFFFF;
+}
+
+QListWidget::item:selected{
+    background-color: #1890FF;
+    color: #FFFFFF;
+}
+
+QListWidget::item:selected:hover{
+    background-color: #1a73e8;
+}
+
+/* 分页、播放、截取按钮：覆盖 main.qss 的黑底样式 */
+QPushButton{
+    color: #FFFFFF;
+    background-color: #4A4F5A;
+    border: 1px solid #5A5F69;
+    border-radius: 6px;
+    padding: 7px 22px;
+    font-size: 14pt;
+}
+
+QPushButton:hover{
+    background-color: #5A6070;
+    border-color: #62C5F4;
+}
+
+QPushButton:pressed{
+    background-color: #3A3E47;
+}
+
+QPushButton:disabled{
+    color: #8A8F99;
+    background-color: #3A3E47;
+    border-color: #4A4F5A;
+}
+
+/* 右侧标签页：视频预览 / 照片预览 */
+QTabWidget::pane{
+    border: 1px solid #5A5F69;
+    border-radius: 6px;
+    top: -1px;
+}
+
+QTabBar::tab{
+    color: #DADCE0;
+    background-color: #3A3E47;
+    border: 1px solid #5A5F69;
+    border-bottom: none;
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+    padding: 8px 22px;
+    font-size: 14pt;
+}
+
+QTabBar::tab:hover{
+    color: #FFFFFF;
+    background-color: #4A4F5A;
+}
+
+QTabBar::tab:selected{
+    color: #FFFFFF;
+    background-color: #1890FF;
+    border-color: #1890FF;
+}
+
+/* 播放进度条 */
+QSlider::groove:horizontal{
+    height: 6px;
+    background-color: #3A3E47;
+    border: 1px solid #5A5F69;
+    border-radius: 3px;
+}
+
+QSlider::sub-page:horizontal{
+    background-color: #1890FF;
+    border-radius: 3px;
+}
+
+QSlider::handle:horizontal{
+    width: 16px;
+    height: 16px;
+    margin: -6px 0;
+    background-color: #FFFFFF;
+    border: 1px solid #1890FF;
+    border-radius: 8px;
+}
+
+QSlider::handle:horizontal:hover{
+    background-color: #62C5F4;
+}
+
+/* 照片九宫格 */
+#play_photo_item{
+    background-color: #3A3E47;
+    border: 1px solid #5A5F69;
+    border-radius: 6px;
+}
+
+/* 大图浏览关闭后，网格里保留当前图片的位置提示。
+   用动态属性 selected 区分，避免为高亮临时改样式表。 */
+#play_photo_item[selected="true"]{
+    border: 2px solid #1890FF;
+}
+
+#play_photo_name{
+    color: #B8BCC4;
+    font-size: 12pt;
+}

@@ -1,0 +1,93 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": { "major": 3, "minor": 21, "patch": 0 },
+  "configurePresets": [
+    {
+      "name": "debug",
+      "displayName": "Linux Debug",
+      "hidden": true,
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/Debug",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "BUILD_TESTING": "ON"
+      }
+    },
+    {
+      "name": "release",
+      "displayName": "Linux Release",
+      "hidden": true,
+      "inherits": "debug",
+      "binaryDir": "${sourceDir}/build/Release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "BUILD_TESTING": "ON"
+      }
+    },
+    {
+      "name": "windows-release",
+      "displayName": "Windows Release (MinGW)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/windows-release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "BUILD_TESTING": "ON",
+        "CMAKE_PREFIX_PATH": "D:/Environment/Qt6/6.12.0/mingw_64",
+        "CMAKE_C_COMPILER": "D:/Environment/Qt6/Tools/mingw1310_64/bin/gcc.exe",
+        "CMAKE_CXX_COMPILER": "D:/Environment/Qt6/Tools/mingw1310_64/bin/g++.exe",
+        "OpenCV_DIR": "D:/Environment/opencv4/x64/mingw/lib"
+      }
+    },
+    {
+      "name": "windows-debug",
+      "displayName": "Windows Debug (MinGW)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/windows-debug",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "BUILD_TESTING": "OFF",
+        "CMAKE_PREFIX_PATH": "D:/Environment/Qt6/6.12.0/mingw_64",
+        "CMAKE_C_COMPILER": "D:/Environment/Qt6/Tools/mingw1310_64/bin/gcc.exe",
+        "CMAKE_CXX_COMPILER": "D:/Environment/Qt6/Tools/mingw1310_64/bin/g++.exe",
+        "OpenCV_DIR": "D:/Environment/opencv4/x64/mingw/lib"
+      }
+    }
+  ],
+  "buildPresets": [
+    { "name": "debug", "configurePreset": "debug", "hidden": true, "targets": ["all"] },
+    { "name": "debug-tests", "configurePreset": "debug", "hidden": true, "targets": ["sm_tests"] },
+    { "name": "release", "configurePreset": "release", "hidden": true, "targets": ["all"] },
+    { "name": "release-tests", "configurePreset": "release", "hidden": true, "targets": ["sm_tests"] },
+    { "name": "windows-release", "configurePreset": "windows-release", "targets": ["smart_monitor"],
+      "environment": { "PATH": "D:/Environment/Qt6/6.12.0/mingw_64/bin;D:/Environment/Qt6/Tools/mingw1310_64/bin;$penv{PATH}" } },
+    { "name": "windows-debug", "configurePreset": "windows-debug", "targets": ["smart_monitor"],
+      "environment": { "PATH": "D:/Environment/Qt6/6.12.0/mingw_64/bin;D:/Environment/Qt6/Tools/mingw1310_64/bin;$penv{PATH}" } },
+    { "name": "windows-tests", "configurePreset": "windows-release", "targets": ["sm_tests"],
+      "environment": { "PATH": "D:/Environment/Qt6/6.12.0/mingw_64/bin;D:/Environment/Qt6/Tools/mingw1310_64/bin;$penv{PATH}" } }
+  ],
+  "testPresets": [
+    {
+      "name": "debug",
+      "configurePreset": "debug",
+      "hidden": true,
+      "output": { "outputOnFailure": true }
+    },
+    {
+      "name": "release",
+      "configurePreset": "release",
+      "hidden": true,
+      "output": { "outputOnFailure": true }
+    },
+    {
+      "name": "windows-release",
+      "configurePreset": "windows-release",
+      "output": { "outputOnFailure": true },
+      "environment": {
+        "PATH": "D:/Environment/Qt6/6.12.0/mingw_64/bin;D:/Environment/Qt6/Tools/mingw1310_64/bin;$penv{PATH}"
+      }
+    }
+  ]
+}

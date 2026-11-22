@@ -1,0 +1,24 @@
+<RCC>
+    <qresource prefix="/">
+        <file>image/replay.png</file>
+        <file>image/monitor.png</file>
+        <file>image/settings.png</file>
+        <file>image/login.png</file>
+        <file>qss/main.qss</file>
+        <file>qss/montior.qss</file>
+        <file>image/198613424773C6EF5338D6E40F0F93FE.jpg</file>
+        <file>qss/login_reg.qss</file>
+        <file>qss/settings.qss</file>
+        <file>qss/playback.qss</file>
+        <file>qss/log.qss</file>
+        <file>image/downRow.png</file>
+        <file>image/retcangle.png</file>
+        <file>image/upRow.png</file>
+        <file>image/channel.png</file>
+        <file>image/no_camera.png</file>
+        <file>image/log.png</file>
+        <file>image/logout.png</file>
+        <file>image/eye.png</file>
+        <file>image/eye_off.png</file>
+    </qresource>
+</RCC>

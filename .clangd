@@ -1,0 +1,13 @@
+# clangd 配置
+#
+# 指向 CMake 生成的编译数据库，使编辑器能解析 GoogleTest 等外部依赖头文件路径。
+# 这些路径由 CMake 在构建时展开（如 build/Debug/_deps/googletest-src/googletest/include），
+# clangd 从 compile_commands.json 读取后就不会再报 'gtest/gtest.h' file not found。
+#
+# Windows 下的构建目录是 build/windows-release（Windows Release 预设），
+# Linux 下的构建目录是 build/Debug；编辑器按当前平台切换这里即可。
+CompileFlags:
+  CompilationDatabase: build/windows-release
+  # 兜底编译器与 CMakePresets 的 windows-release 预设一致，
+  # clangd 用它提取 MinGW 的系统头路径（stddef.h / stdint.h 等）
+  Compiler: D:/Environment/Qt6/Tools/mingw1310_64/bin/g++.exe

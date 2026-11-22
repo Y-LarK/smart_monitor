@@ -1,0 +1,99 @@
+*{
+margin: 0;
+padding: 0;
+}
+
+#left_box{
+    border-right: 2px solid white;
+    min-width: 200px;
+}
+
+#device_list{
+color: white;
+font-size: 20pt;
+font-weight: bold;
+border: none;
+border-bottom: 2px solid white;
+padding-bottom: 10px;
+}
+
+QListWidget{
+background-color: #3B3F48;
+border: none;
+padding: 5px;
+outline: none;
+font-size: 14pt;
+}
+
+/* 注意用双冒号：item 是子控件，不是伪状态，写成 :item 整条规则会被忽略 */
+QListWidget::item{
+height: 42px;
+padding: 0 12px;
+color: white;
+text-align: left;
+font-size: 14pt;
+}
+
+QListWidget::item:hover{
+background-color: #5A6070;
+color: white;
+}
+
+QListWidget::item:selected{
+background-color: #1890FF;
+color: white;
+border-left: 3px solid #62C5F4;
+}
+
+QListWidget::item:selected:hover{
+background-color: #39a9ff;
+color: white;
+}
+
+QListWidget:QScrollBar:horizontal{
+height: 0px;
+}
+
+/* 移动侦测复选框 */
+QCheckBox{
+    color: white;
+    font-size: 16pt;
+    spacing: 10px;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+}
+
+QCheckBox::indicator{
+    width: 26px;
+    height: 26px;
+    border: 2px solid #8A8F99;
+    border-radius: 6px;
+    background-color: #2C2F36;
+}
+
+QCheckBox::indicator:hover{
+    border-color: #62C5F4;
+}
+
+QCheckBox::indicator:checked{
+    background-color: #1890FF;
+    border-color: #1890FF;
+}
+
+/* 录制状态角标：叠加在画面右上角，由 QGridLayout 定位 */
+#rec_badge{
+    color: #FFFFFF;
+    background-color: rgba(0, 0, 0, 160);
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-size: 12pt;
+}
+
+#rec_badge[recState="recording"]{
+    color: #FF4D4F;
+}
+
+#rec_badge[recState="failed"]{
+    color: #FFA940;
+}

@@ -1,0 +1,98 @@
+/* 监控系统设置页 */
+QDialog{
+      background-color: #3B3F48;
+}
+
+QLabel{
+    color: #DADCE0;
+    font-size: 14pt;
+}
+
+/* 页面标题 */
+#settings_title{
+    color: #FFFFFF;
+    font-size: 26pt;
+    font-weight: bold;
+    padding: 24px 0 16px 0;
+}
+
+QLineEdit{
+    color: #E8EAED;
+    background-color: #3A3E47;
+    border: 1px solid #5A5F69;
+    border-radius: 5px;
+    padding: 6px 10px;
+    font-size: 14pt;
+    selection-background-color: #1890FF;
+    selection-color: #FFFFFF;
+}
+
+QLineEdit:hover{
+    border-color: #62C5F4;
+}
+
+QLineEdit:focus{
+    border-color: #1890FF;
+}
+
+QLineEdit:read-only{
+    color: #B8BCC4;
+}
+
+QComboBox{
+    color: #E8EAED;
+    background-color: #3A3E47;
+    border: 1px solid #5A5F69;
+    border-radius: 5px;
+    padding: 6px 10px;
+    font-size: 14pt;
+    min-width: 80px;
+}
+
+QComboBox:hover{
+    border-color: #62C5F4;
+}
+
+QComboBox:focus{
+    border-color: #1890FF;
+}
+
+QComboBox QAbstractItemView{
+    color: #E8EAED;
+    background-color: #3A3E47;
+    border: 1px solid #5A5F69;
+    selection-background-color: #1890FF;
+    selection-color: #FFFFFF;
+    outline: none;
+}
+
+QComboBox::drop-down{
+    border: none;
+    width: 28px;
+}
+
+/* 固定向下箭头。素材 downRow.png 为 200x200 方形，箭头图形只占中间一小块
+   （bbox 86x176），故宽高必须等比例设置，否则会被拉伸变扁 */
+QComboBox::down-arrow{
+    image: url(:/image/downRow.png);
+    width: 18px;
+    height: 18px;
+}
+
+QPushButton{
+    color: #FFFFFF;
+    background-color: #4A4F5A;
+    border: 1px solid #5A5F69;
+    border-radius: 6px;
+    padding: 7px 22px;
+    font-size: 14pt;
+}
+
+QPushButton:hover{
+    background-color: #5A6070;
+    border-color: #62C5F4;
+}
+
+QPushButton:pressed{
+    background-color: #3A3E47;
+}

@@ -1,0 +1,175 @@
+/* 日志查看页：左侧日志类型切换 + 右侧日志表格
+   配色与 settings.qss / playback.qss 保持一致：
+   页面底 #3B3F48 / 输入框 #3A3E47 / 边框 #5A5F69 / 高亮 #1890FF / 悬停 #62C5F4 */
+
+QWidget{
+    background-color: #3B3F48;
+}
+
+QLabel{
+    color: #DADCE0;
+    font-size: 14pt;
+}
+
+/* 左侧「操作日志 / 异常日志」切换按钮 */
+QPushButton{
+    color: #FFFFFF;
+    background-color: #4A4F5A;
+    border: 1px solid #5A5F69;
+    border-radius: 6px;
+    padding: 7px 22px;
+    font-size: 14pt;
+}
+
+QPushButton:hover{
+    background-color: #5A6070;
+    border-color: #62C5F4;
+}
+
+QPushButton:pressed{
+    background-color: #3A3E47;
+}
+
+/* 当前日志类型高亮（按钮 setChecked 后由 on 状态生效） */
+QPushButton:checked{
+    background-color: #1890FF;
+    border-color: #1890FF;
+}
+
+QPushButton:checked:hover{
+    background-color: #39a9ff;
+}
+
+/* 表格本体：深色底 + 交替行色
+   注意 setShowGrid(true) 时为 true，网格线由 gridline-color 控制 */
+QTableWidget{
+    color: #E8EAED;
+    background-color: #3B3F48;
+    alternate-background-color: #43474F;
+    border: 1px solid #5A5F69;
+    border-radius: 5px;
+    gridline-color: #5A5F69;
+    outline: none;
+    font-size: 13pt;
+    selection-background-color: #1890FF;
+    selection-color: #FFFFFF;
+}
+
+QTableWidget::item{
+    padding: 6px 10px;
+    border: none;
+}
+
+QTableWidget::item:hover{
+    background-color: #4A4F5A;
+}
+
+QTableWidget::item:selected{
+    background-color: #1890FF;
+    color: #FFFFFF;
+}
+
+/* 表头：深色底 + 白字 + 底部高亮分隔线
+   注意：不要用 :on 伪状态 —— 表头的 State_On 表示「该列与选中区域相交」，
+   选中表格行时表头会意外变色 */
+QHeaderView{
+    background-color: #3A3E47;
+    border: none;
+}
+
+QHeaderView::section{
+    color: #FFFFFF;
+    background-color: #4A4F5A;
+    border: none;
+    border-right: 1px solid #5A5F69;
+    border-bottom: 2px solid #1890FF;
+    padding: 10px 8px;
+    font-size: 14pt;
+    font-weight: bold;
+}
+
+QHeaderView::section:hover{
+    background-color: #5A6070;
+}
+
+QHeaderView::section:pressed{
+    background-color: #3A3E47;
+}
+
+/* 首列左侧、末列右侧留圆角，与表格整体的 border-radius 呼应 */
+QHeaderView::section:first{
+    border-top-left-radius: 5px;
+}
+
+QHeaderView::section:last{
+    border-top-right-radius: 5px;
+    border-right: none;
+}
+
+QHeaderView::section:only-one{
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+    border-right: none;
+}
+
+/* 左上角交叉单元格 */
+QTableCornerButton::section{
+    background-color: #4A4F5A;
+    border: none;
+    border-bottom: 2px solid #1890FF;
+}
+
+/* 滚动条：去掉 Fusion 默认的浅色槽 */
+QScrollBar:vertical{
+    background-color: #3B3F48;
+    width: 10px;
+    margin: 0;
+    border: none;
+}
+
+QScrollBar::handle:vertical{
+    background-color: #5A5F69;
+    border-radius: 5px;
+    min-height: 30px;
+}
+
+QScrollBar::handle:vertical:hover{
+    background-color: #6E7480;
+}
+
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical{
+    height: 0;
+    border: none;
+    background: none;
+}
+
+QScrollBar::add-page:vertical, QScrollBar::sub-page:vertical{
+    background: none;
+}
+
+QScrollBar:horizontal{
+    background-color: #3B3F48;
+    height: 10px;
+    margin: 0;
+    border: none;
+}
+
+QScrollBar::handle:horizontal{
+    background-color: #5A5F69;
+    border-radius: 5px;
+    min-width: 30px;
+}
+
+QScrollBar::handle:horizontal:hover{
+    background-color: #6E7480;
+}
+
+QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal{
+    width: 0;
+    border: none;
+    background: none;
+}
+
+QScrollBar::add-page:horizontal, QScrollBar::sub-page:horizontal{
+    background: none;
+}

@@ -1,0 +1,156 @@
+<mxfile host="app.diagrams.net" modified="2026-11-05T23:30:00.000Z" agent="Claude Code" version="24.0.0" type="device">
+  <diagram id="smart_monitor_er" name="smart_monitor ER">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="800" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- 表：user -->
+        <mxCell id="t_user" value="user（用户）" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=30;fillColor=#dae8fc;strokeColor=#6c8ebf;collapsible=0;html=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="260" height="118" as="geometry" />
+        </mxCell>
+        <mxCell id="c_user_user_id" value="PK  user_id  INT UNSIGNED" style="text;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="t_user">
+          <mxGeometry x="0" y="30" width="260" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="c_user_username" value="UK  username  VARCHAR(10)" style="text;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="t_user">
+          <mxGeometry x="0" y="52" width="260" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="c_user_password" value="    password  CHAR(32)" style="text;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="t_user">
+          <mxGeometry x="0" y="74" width="260" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="c_user_create_time" value="    create_time  DATETIME" style="text;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="t_user">
+          <mxGeometry x="0" y="96" width="260" height="22" as="geometry" />
+        </mxCell>
+
+        <!-- 表：camera_channel -->
+        <mxCell id="t_camera_channel" value="camera_channel（摄像头通道）" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=30;fillColor=#dae8fc;strokeColor=#6c8ebf;collapsible=0;html=1;" vertex="1" parent="1">
+          <mxGeometry x="420" y="40" width="280" height="162" as="geometry" />
+        </mxCell>
+        <mxCell id="c_cc_channel_id" value="PK  channel_id  TINYINT UNSIGNED" style="text;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="t_camera_channel">
+          <mxGeometry x="0" y="30" width="280" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="c_cc_channel_name" value="    channel_name  VARCHAR(32)" style="text;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="t_camera_channel">
+          <mxGeometry x="0" y="52" width="280" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="c_cc_camera_name" value="    camera_name  VARCHAR(64)" style="text;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="t_camera_channel">
+          <mxGeometry x="0" y="74" width="280" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="c_cc_is_online" value="    is_online  TINYINT(1)" style="text;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="t_camera_channel">
+          <mxGeometry x="0" y="96" width="280" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="c_cc_create_time" value="    create_time  DATETIME" style="text;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="t_camera_channel">
+          <mxGeometry x="0" y="118" width="280" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="c_cc_update_time" value="    update_time  DATETIME" style="text;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="t_camera_channel">
+          <mxGeometry x="0" y="140" width="280" height="22" as="geometry" />
+        </mxCell>
+
+        <!-- 表：video -->
+        <mxCell id="t_video" value="video（视频）" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=30;fillColor=#dae8fc;strokeColor=#6c8ebf;collapsible=0;html=1;" vertex="1" parent="1">
+          <mxGeometry x="800" y="40" width="300" height="184" as="geometry" />
+        </mxCell>
+        <mxCell id="c_video_video_id" value="PK  video_id  INT UNSIGNED" style="text;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="t_video">
+          <mxGeometry x="0" y="30" width="300" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="c_video_video_name" value="    video_name  VARCHAR(128)" style="text;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="t_video">
+          <mxGeometry x="0" y="52" width="300" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="c_video_video_path" value="    video_path  VARCHAR(512)" style="text;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="t_video">
+          <mxGeometry x="0" y="74" width="300" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="c_video_video_duration" value="    video_duration  INT UNSIGNED" style="text;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="t_video">
+          <mxGeometry x="0" y="96" width="300" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="c_video_create_time" value="    create_time  DATETIME" style="text;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="t_video">
+          <mxGeometry x="0" y="118" width="300" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="c_video_video_type" value="    video_type  TINYINT" style="text;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="t_video">
+          <mxGeometry x="0" y="140" width="300" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="c_video_channel_id" value="FK  channel_id  TINYINT UNSIGNED" style="text;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;fontColor=#B85450;strokeColor=none;fillColor=none;" vertex="1" parent="t_video">
+          <mxGeometry x="0" y="162" width="300" height="22" as="geometry" />
+        </mxCell>
+
+        <!-- 表：operation_log -->
+        <mxCell id="t_operation_log" value="operation_log（操作日志）" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=30;fillColor=#dae8fc;strokeColor=#6c8ebf;collapsible=0;html=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="300" width="260" height="118" as="geometry" />
+        </mxCell>
+        <mxCell id="c_log_log_id" value="PK  log_id  BIGINT UNSIGNED" style="text;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="t_operation_log">
+          <mxGeometry x="0" y="30" width="260" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="c_log_user_id" value="FK  user_id  INT UNSIGNED" style="text;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;fontColor=#B85450;strokeColor=none;fillColor=none;" vertex="1" parent="t_operation_log">
+          <mxGeometry x="0" y="52" width="260" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="c_log_action" value="    action  VARCHAR(128)" style="text;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="t_operation_log">
+          <mxGeometry x="0" y="74" width="260" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="c_log_create_time" value="    create_time  DATETIME" style="text;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="t_operation_log">
+          <mxGeometry x="0" y="96" width="260" height="22" as="geometry" />
+        </mxCell>
+
+        <!-- 表：abnormal_event -->
+        <mxCell id="t_abnormal_event" value="abnormal_event（异常事件）" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=30;fillColor=#dae8fc;strokeColor=#6c8ebf;collapsible=0;html=1;" vertex="1" parent="1">
+          <mxGeometry x="800" y="300" width="300" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="c_ae_event_id" value="PK  event_id  INT UNSIGNED" style="text;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="t_abnormal_event">
+          <mxGeometry x="0" y="30" width="300" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="c_ae_channel_id" value="FK  channel_id  TINYINT UNSIGNED" style="text;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;fontColor=#B85450;strokeColor=none;fillColor=none;" vertex="1" parent="t_abnormal_event">
+          <mxGeometry x="0" y="52" width="300" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="c_ae_trigger_time" value="    trigger_time  DATETIME" style="text;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="t_abnormal_event">
+          <mxGeometry x="0" y="74" width="300" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="c_ae_image_count" value="    image_count  TINYINT UNSIGNED" style="text;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="t_abnormal_event">
+          <mxGeometry x="0" y="96" width="300" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="c_ae_video_path" value="    video_path  VARCHAR(512)" style="text;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="t_abnormal_event">
+          <mxGeometry x="0" y="118" width="300" height="22" as="geometry" />
+        </mxCell>
+
+        <!-- 表：feature_image -->
+        <mxCell id="t_feature_image" value="feature_image（特征图片）" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=30;fillColor=#dae8fc;strokeColor=#6c8ebf;collapsible=0;html=1;" vertex="1" parent="1">
+          <mxGeometry x="420" y="400" width="280" height="184" as="geometry" />
+        </mxCell>
+        <mxCell id="c_fi_image_id" value="PK  image_id  INT UNSIGNED" style="text;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="t_feature_image">
+          <mxGeometry x="0" y="30" width="280" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="c_fi_image_name" value="    image_name  VARCHAR(128)" style="text;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="t_feature_image">
+          <mxGeometry x="0" y="52" width="280" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="c_fi_image_path" value="    image_path  VARCHAR(512)" style="text;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="t_feature_image">
+          <mxGeometry x="0" y="74" width="280" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="c_fi_create_time" value="    create_time  DATETIME" style="text;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="t_feature_image">
+          <mxGeometry x="0" y="96" width="280" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="c_fi_image_type" value="    image_type  TINYINT" style="text;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="t_feature_image">
+          <mxGeometry x="0" y="118" width="280" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="c_fi_channel_id" value="FK  channel_id  TINYINT UNSIGNED" style="text;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;fontColor=#B85450;strokeColor=none;fillColor=none;" vertex="1" parent="t_feature_image">
+          <mxGeometry x="0" y="140" width="280" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="c_fi_event_id" value="FK  event_id  INT UNSIGNED（可空）" style="text;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;fontColor=#B85450;strokeColor=none;fillColor=none;" vertex="1" parent="t_feature_image">
+          <mxGeometry x="0" y="162" width="280" height="22" as="geometry" />
+        </mxCell>
+
+        <!-- 外键连线：FK（多端，ERmany）→ PK（一端，ERone） -->
+        <mxCell id="e_video_channel" value="" style="edgeStyle=entityRelationEdgeStyle;fontSize=12;html=1;startArrow=ERmany;endArrow=ERone;endFill=0;startFill=0;strokeColor=#B85450;" edge="1" parent="1" source="c_video_channel_id" target="c_cc_channel_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ae_channel" value="" style="edgeStyle=entityRelationEdgeStyle;fontSize=12;html=1;startArrow=ERmany;endArrow=ERone;endFill=0;startFill=0;strokeColor=#B85450;" edge="1" parent="1" source="c_ae_channel_id" target="c_cc_channel_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_fi_channel" value="" style="edgeStyle=entityRelationEdgeStyle;fontSize=12;html=1;startArrow=ERmany;endArrow=ERone;endFill=0;startFill=0;strokeColor=#B85450;" edge="1" parent="1" source="c_fi_channel_id" target="c_cc_channel_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_fi_event" value="ON DELETE SET NULL" style="edgeStyle=entityRelationEdgeStyle;fontSize=11;html=1;startArrow=ERmany;endArrow=ERone;endFill=0;startFill=0;strokeColor=#B85450;" edge="1" parent="1" source="c_fi_event_id" target="c_ae_event_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_log_user" value="" style="edgeStyle=entityRelationEdgeStyle;fontSize=12;html=1;startArrow=ERmany;endArrow=ERone;endFill=0;startFill=0;strokeColor=#B85450;" edge="1" parent="1" source="c_log_user_id" target="c_user_user_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
